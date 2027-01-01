@@ -83,6 +83,7 @@ class Flasks : Form {
   loading=false;RefreshPoints();
  }
  Flasks(){
+  Icon=Icon.ExtractAssociatedIcon(Application.ExecutablePath);
   Text="PoEFlasks   /   Path of Exile 1";ClientSize=new Size(560,440);
   FormBorderStyle=FormBorderStyle.FixedSingle;MaximizeBox=false;StartPosition=FormStartPosition.CenterScreen;
   BackColor=Color.FromArgb(24,29,39);Color muted=Color.LightSteelBlue;
@@ -193,5 +194,6 @@ class Flasks : Form {
   }return 0;
  }
 }
+
 
 

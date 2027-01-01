@@ -19,4 +19,4 @@ Overlays, loading screens and visual effects can hide the selected colors. The u
 
 ## Build and test
 
-From a clean checkout with the .NET Framework compiler on PATH, run `csc /target:winexe PoEFlasks.cs`. Run `PoEFlasks.exe test` without a saved INI file. Exit code 0 indicates success.
+From a clean checkout with the .NET Framework compiler on PATH, run `csc /target:winexe /win32icon:PoEFlasks.ico PoEFlasks.cs`. Run `PoEFlasks.exe test` without a saved INI file. Exit code 0 indicates success.
