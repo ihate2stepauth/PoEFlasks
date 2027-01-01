@@ -1,6 +1,6 @@
 # PoEFlasks
 
-A Windows console utility for Path of Exile 1 at **2560 × 1600 borderless**. It samples two small regions on the life and mana globes and sends the top-row **1** or **2** key when the corresponding color disappears for three consecutive samples. Each key has a separate two-second cooldown.
+A Windows desktop utility for Path of Exile 1 with automatic resolution detection and a 2560 × 1600 reference layout. It samples two small regions on the life and mana globes and sends the top-row **1** or **2** key when the corresponding color disappears for three consecutive samples. Each key has a separate two-second cooldown.
 
 > **Account risk:** Grinding Gear Games prohibits automated software under its [Terms of Use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy). Using this utility can result in a ban. This project is unofficial
 
@@ -8,10 +8,10 @@ A Windows console utility for Path of Exile 1 at **2560 × 1600 borderless**. It
 
 1. Assign life to **1** and mana to **2**. Run **PoEFlasks.exe**. Monitoring starts off.
 2. Life loads at **(198, 1495)** and mana at **(2309, 1457)** relative to the game client.
-3. Focus the game with both spots filled and press **F8**. A high beep means **ON**, a low beep means **OFF**, a medium beep confirms calibration, and two short beeps indicate an error. Check the console if activation fails.
-4. Press **F8** to pause before opening menus or chat. **F9** exits.
+3. Focus PoE with both globes full and press **F8** to toggle monitoring. **F9** exits.
+4. Switching away suspends key presses. Returning to the same game window resumes monitoring automatically. Chat and menus leave monitoring active and may receive flask keys.
 
-Optional calibration pauses monitoring. Hover over solid red and tap **F6** for life or solid blue and tap **F7** for mana. Move the cursor away and press **F8** to resume. Restarting restores the defaults. Choose higher points to trigger sooner. Globe height is only an approximation of the resource percentage. Losing focus disarms monitoring. Return to the game and press F8 with both points filled to resume.
+Edit life (50%) and mana (25%) thresholds in the app. Percentages estimate fill using a default globe height of 200 pixels at 1600p. To calibrate, hover at the selected percentage from the bottom of a filled globe. Press **F6** for life or **F7** for mana. Move the cursor away and press **F8** to restart. Settings save to PoEFlasks.ini beside the app.
 
 ## Limitations
 
@@ -19,11 +19,4 @@ Overlays, loading screens and visual effects can hide the selected colors. The u
 
 ## Build and test
 
-From the repository folder in Windows PowerShell with the 64-bit .NET Framework 4.x compiler installed, close the running utility and run:
-
-```powershell
-& "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe" /nologo /r:System.Drawing.dll PoEFlasks.cs
-.\PoEFlasks.exe test
-```
-
-Run `.\PoEFlasks.exe preview` to hear the ON, OFF, calibration and error sounds without sending keys. The test checks calibration bounds, sample colors and cooldown logic without sending game input.
+From a clean checkout with the .NET Framework compiler on PATH, run `csc /target:winexe PoEFlasks.cs`. Run `PoEFlasks.exe test` without a saved INI file. Exit code 0 indicates success.
