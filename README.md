@@ -2,7 +2,7 @@
 
 A Windows console utility for Path of Exile 1 at **2560 × 1600 borderless**. It samples two small regions on the life and mana globes and sends the top-row **1** or **2** key when the corresponding color disappears for three consecutive samples. Each key has a separate two-second cooldown.
 
-> **Account risk:** Grinding Gear Games prohibits automated software under its [Terms of Use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy). Using this utility can result in a ban. This project is unofficial and has not been tested in live gameplay.
+> **Account risk:** Grinding Gear Games prohibits automated software under its [Terms of Use](https://www.pathofexile.com/legal/terms-of-use-and-privacy-policy). Using this utility can result in a ban. This project is unofficial
 
 ## Setup
 
